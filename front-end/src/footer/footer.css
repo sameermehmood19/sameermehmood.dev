@@ -1,0 +1,99 @@
+
+.footer-section {
+    border: 2px solid purple;
+    min-height: 100%;
+}
+
+.kodchasan {
+    font-family: "Kodchasan", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.sec-left {
+    padding-left: 2%;
+}
+
+.sec-right {
+    padding-right: 2.5%;
+}
+
+/* Review container */
+.review-wrapper {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 110px;
+    margin-top: 10px;
+}
+
+/* Individual review lines */
+.review-line {
+    display: block;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1.6;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform, opacity, filter;
+}
+
+/* New review appears line by line */
+.review-wrapper.enter .review-line {
+    animation: lineEnter 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--line-index) * 0.5s);
+}
+
+/* Review stays visible */
+.review-wrapper.hold .review-line {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* Old review disappears line by line */
+.review-wrapper.exit .review-line {
+    animation: lineExit 0.9s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    animation-delay: calc(var(--line-index) * 0.3s);
+}
+
+/* Enter animation */
+@keyframes lineEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Exit animation */
+@keyframes lineExit {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-25px);
+        filter: blur(6px);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .review-wrapper.enter .review-line,
+    .review-wrapper.exit .review-line {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}

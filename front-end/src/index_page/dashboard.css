@@ -1,0 +1,34 @@
+.dashboard-hight {
+    /* border: 2px solid red; */
+    height: 78%;
+    padding-top: 40px;
+}
+.top-section {
+    height: 100%;
+} 
+.nam {
+    padding-left: 13%;
+}
+.role {
+    width: auto;
+    display: inline;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 12s linear infinite;
+}
+
+.marquee-content {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
