@@ -1,5 +1,6 @@
-import Projects from "./projects/projects";
-import Landing from "./Landing/landing";
+import Projects from "./pages/projects";
+import Landing from "./pages/landing";
+
 import "./App.css";
 
 export default function App() {
