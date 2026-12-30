@@ -5,7 +5,9 @@ export default function Navbar () {
     return(
         <div className="w-full flex justify-between nav-height fixed text-white mix-blend-difference z-50" >
             <div id="logo" className="text flex items-center">
-                <span className="z-20 cursor-pointer">Sameer Rajput</span>
+                <span className="z-20 cursor-pointer">
+                    <Link to="/">Sameer Rajput</Link>
+                </span>
             </div>
             <div className="flex mix-blend-difference text-white nav-width">
                 <ul className="flex w-full justify-evenly items-center list-none">
@@ -18,8 +20,8 @@ export default function Navbar () {
                     <li className="key">
                         <Link to="/resume">Resume</Link>
                     </li>
-                    <li className="key flex">
-                        <Link to="/histyl">HIS <div className="bg-white"><text className="text-black">TYL</text></div></Link>
+                    <li className="key">
+                        <Link to="/histyl" className="flex">HIS <div className="bg-white"><text className="text-black">TYL</text></div></Link>
                     </li>
                 </ul>
             </div>
