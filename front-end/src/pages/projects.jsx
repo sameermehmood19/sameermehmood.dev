@@ -3,7 +3,7 @@ import "../styles/projects.css";
 
 export default function Projects() {
     return (
-        <div className="project-outer">
+        <div className="project-outer h-screen">
 
             {/* Moving diagonal mobile background */}
             <div className="project-animation" aria-hidden="true">
